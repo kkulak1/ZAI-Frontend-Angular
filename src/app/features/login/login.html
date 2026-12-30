@@ -1,23 +1,41 @@
 <section>
   <h1>Logowanie administratora</h1>
-  <form (ngSubmit)="submit()">
+  <form [formGroup]="form" (ngSubmit)="submit()">
     <label>
       Nazwa użytkownika
-      <input name="username" [(ngModel)]="username" autocomplete="username" required />
+      <input
+        formControlName="username"
+        autocomplete="username"
+        required
+      />
     </label>
+    @if (form.controls.username.touched && form.controls.username.invalid) {
+      <p class="validation">Podaj nazwę użytkownika.</p>
+    }
+
     <label>
       Hasło
       <input
-        name="password"
+        formControlName="password"
         type="password"
-        [(ngModel)]="password"
         autocomplete="current-password"
         required
       />
     </label>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <p class="validation">Podaj hasło.</p>
+    }
+
     @if (error) {
       <p class="error" role="alert">{{ error }}</p>
     }
-    <button type="submit">Zaloguj</button>
+
+    <button type="submit" [disabled]="form.invalid || auth.sessionLoading()">
+      @if (auth.sessionLoading()) {
+        Logowanie...
+      } @else {
+        Zaloguj
+      }
+    </button>
   </form>
 </section>
