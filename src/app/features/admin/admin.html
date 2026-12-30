@@ -1,0 +1,81 @@
+<section>
+  <h1>Panel administratora</h1>
+
+  <div class="grid">
+    <article>
+      <h2>Serie</h2>
+      <div class="inline-form">
+        <input
+          [value]="seriesName"
+          (input)="seriesName = $any($event.target).value"
+          placeholder="Nazwa serii"
+          aria-label="Nazwa serii"
+        />
+        <button (click)="addSeries()">Dodaj</button>
+      </div>
+      <ul>
+        @for (item of series(); track item.id) {
+          <li>
+            <span>{{ item.name }}</span>
+            <button (click)="deleteSeries(item.id)">Usuń</button>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article>
+      <h2>Czujniki</h2>
+      <div class="inline-form">
+        <input
+          [value]="sensorName"
+          (input)="sensorName = $any($event.target).value"
+          placeholder="Nazwa czujnika"
+          aria-label="Nazwa czujnika"
+        />
+        <select
+          [value]="sensorSeriesId"
+          (change)="sensorSeriesId = $any($event.target).value"
+          aria-label="Seria czujnika"
+        >
+          <option value="">Bez serii</option>
+          @for (item of series(); track item.id) {
+            <option [value]="item.id">{{ item.name }}</option>
+          }
+        </select>
+        <button (click)="addSensor()">Dodaj</button>
+      </div>
+      <ul>
+        @for (item of sensors(); track item.id) {
+          <li>
+            <span>{{ item.name }}</span>
+            <button (click)="deleteSensor(item.id)">Usuń</button>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article>
+      <h2>Zmiana hasła</h2>
+      <div class="password-form">
+        <input
+          type="password"
+          [value]="currentPassword"
+          (input)="currentPassword = $any($event.target).value"
+          placeholder="Obecne hasło"
+          aria-label="Obecne hasło"
+        />
+        <input
+          type="password"
+          [value]="newPassword"
+          (input)="newPassword = $any($event.target).value"
+          placeholder="Nowe hasło"
+          aria-label="Nowe hasło"
+        />
+        <button (click)="changePassword()">Zmień hasło</button>
+        @if (message) {
+          <p role="status">{{ message }}</p>
+        }
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+:host {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #17202a;
+  background: #f4f7fb;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.site-header,
+footer {
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: #102a43;
+  color: #fff;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: #d9e2ec;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+main {
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+footer {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+}

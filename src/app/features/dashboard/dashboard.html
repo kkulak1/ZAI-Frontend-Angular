@@ -1,0 +1,62 @@
+<section aria-labelledby="dashboard-title">
+  <h1 id="dashboard-title">Publiczny dashboard IoT</h1>
+
+  <div class="filters" aria-label="Filtry pomiarów">
+    <label>
+      Seria
+      <select [value]="selectedSeries()" (change)="selectSeries($any($event.target).value)">
+        <option value="">Wszystkie serie</option>
+        @for (item of series(); track item.id) {
+          <option [value]="item.id">{{ item.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Czujnik
+      <select [value]="selectedSensor()" (change)="selectSensor($any($event.target).value)">
+        <option value="">Wszystkie czujniki</option>
+        @for (item of sensors(); track item.id) {
+          <option [value]="item.id">{{ item.name }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <figure class="chart" aria-label="Wykres ostatnich pomiarów">
+    <figcaption>Ostatnie pomiary</figcaption>
+    @if (filteredMeasurements().length) {
+      <svg viewBox="0 0 620 200" role="img" aria-label="Liniowy wykres pomiarów">
+        <polyline [attr.points]="chartPoints()" fill="none" stroke="#1769aa" stroke-width="3" />
+      </svg>
+    } @else {
+      <p>Brak pomiarów dla wybranych filtrów.</p>
+    }
+  </figure>
+
+  <h2>Tabela pomiarów</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Czas</th>
+          <th>Czujnik</th>
+          <th>Wartość</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (measurement of filteredMeasurements(); track measurement.id) {
+          <tr>
+            <td>{{ measurement.timestamp }}</td>
+            <td>{{ measurement.sensorId }}</td>
+            <td>{{ measurement.value }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">Brak danych.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
